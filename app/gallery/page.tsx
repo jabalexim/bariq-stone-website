@@ -100,7 +100,7 @@ export default function GalleryPage() {
     },
     {
       id: 11,
-      src: "/images/Quarry Sourcing.jpg",
+      src: "/images/quarry-sourcing.jpg",
       alt: "Raw Block Selection at Quarry Pit",
       category: "quarry-blocks",
       title: "Quarry Sourcing & Inspection",

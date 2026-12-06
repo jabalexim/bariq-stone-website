@@ -27,6 +27,12 @@ export interface GraniteVariety {
   }
   applications: string[]
   exportPackaging: string
+  /** Extra photos shown on the product page */
+  gallery?: { src: string; alt: string }[]
+  /** Buyer-facing highlights shown near the top of the product page */
+  highlights?: string[]
+  /** Product FAQs, rendered on the page and as FAQPage structured data */
+  faqs?: { question: string; answer: string }[]
 }
 
 export const GRANITE_VARIETIES: GraniteVariety[] = [
@@ -45,7 +51,7 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
       "Black Galaxy is one of the world's most recognizable and prestigious natural stones. Quarried in Chimakurthy, Andhra Pradesh, it features a deep black gabbroic background studded with naturally occurring golden and copper metallic flecks. Sourced directly and processed with precision gang saw and line polishing technology.",
     mineralPattern:
       "Deep black to dark grey gabbro matrix with brilliant golden, copper, and bronze bronzite (enstatite) metallic crystal flakes uniformly distributed throughout the stone.",
-    finishes: ["Mirror Polished", "Honed (Matte)", "Leather / Lapato", "Flamed", "Shot Blasted"],
+    finishes: ["Mirror Polished", "Honed (Matte)", "Leather (Lapatura)", "Flamed", "Shot Blasted"],
     sizes: [
       {
         type: "Gang Saw Jumbo Slabs",
@@ -83,6 +89,50 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
     ],
     exportPackaging:
       "Heavy-duty ISPM-15 heat-treated seaworthy wooden bundles with waterproof polyethylene wrapping, corner protectors, and heavy steel strapping for containerized maritime shipping.",
+    gallery: [
+      { src: "/images/Black-galaxy-2.png", alt: "Polished Black Galaxy granite slab with golden speckles" },
+      { src: "/images/Black-galaxy-slab-photo-1.jpg", alt: "Black Galaxy granite gang saw slab at the Bariq Stone factory" },
+      { src: "/images/Black-galaxy-granite-block.jpg", alt: "Raw Black Galaxy granite block from Chimakurthy quarry" },
+      { src: "/images/black-galaxy-granite-3.jpeg", alt: "Close-up of Black Galaxy granite surface texture" },
+    ],
+    highlights: [
+      "Own factories in Chimakurthy, the only source of genuine Black Galaxy",
+      "Slabs, cutter slabs and cut-to-size tiles in 15mm, 18mm, 20mm and 30mm",
+      "Fine, medium and large spot patterns, selected to match your order",
+      "ISPM-15 seaworthy packing and dispatch from Chennai, Krishnapatnam and Vizag ports",
+    ],
+    faqs: [
+      {
+        question: "Where does Black Galaxy granite come from?",
+        answer:
+          "Genuine Black Galaxy granite is quarried only around Chimakurthy in the Prakasam district of Andhra Pradesh, India. Bariq Stone's factories are located in Chimakurthy, so blocks move straight from the quarry to our gang saws and polishing lines.",
+      },
+      {
+        question: "What sizes and thicknesses of Black Galaxy granite do you supply?",
+        answer:
+          "We supply gang saw jumbo slabs (about 280–320 cm x 180–205 cm), cutter slabs (180–270 cm x 60–90 cm) and cut-to-size tiles such as 60x60 cm, 60x30 cm and 80x80 cm. Standard thicknesses are 15mm, 18mm, 20mm and 30mm, and custom sizes are cut to project drawings.",
+      },
+      {
+        question: "What is the difference between fine, medium and large spot Black Galaxy?",
+        answer:
+          "Black Galaxy is graded by the size of its golden bronzite speckles. Fine (small) spot gives a subtle, uniform look, medium spot is the most popular, and large spot shows bold, starry flecks. Tell us your market preference and we select blocks to match.",
+      },
+      {
+        question: "Which finishes are available for Black Galaxy granite?",
+        answer:
+          "Mirror polished is the classic finish. We also offer honed (matte), leather (lapatura), flamed and shot blasted finishes for flooring, exterior and anti-slip uses.",
+      },
+      {
+        question: "Is Black Galaxy granite good for kitchen countertops?",
+        answer:
+          "Yes. Black Galaxy is dense, hard and has very low water absorption, so it resists stains, scratches and heat. It is one of the most popular stones worldwide for kitchen countertops, islands and vanity tops.",
+      },
+      {
+        question: "How do I get an export price for Black Galaxy granite?",
+        answer:
+          "Send us the format (slabs, cutter slabs or tiles), sizes, thickness, finish, quantity and destination port using the quote form or WhatsApp. Our export desk replies with pricing, photos of the available material and shipping details.",
+      },
+    ],
   },
   {
     id: "absolute-black",
@@ -153,7 +203,7 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
       "Steel Grey (also known as Silver Pearl or Steel Gray) is quarried in Andhra Pradesh and has become one of the most popular stones globally due to its balanced neutral tone. It harmonizes effortlessly with light and dark cabinetry, making it a primary choice for volume residential and hospitality developments.",
     mineralPattern:
       "Graphite grey to dark pewter matrix with crystalline clusters of silver mica, light grey feldspar, and darker charcoal accents.",
-    finishes: ["Polished", "Lapatura / Leather", "Honed", "Flamed", "Waterjet"],
+    finishes: ["Polished", "Leather (Lapatura)", "Honed", "Flamed", "Waterjet"],
     sizes: [
       {
         type: "Gang Saw Jumbo Slabs",
