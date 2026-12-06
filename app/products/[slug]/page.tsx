@@ -27,9 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${granite.name} Slabs & Blocks | Bariq Stone Exporter`,
+    title:
+      granite.slug === "black-galaxy"
+        ? "Black Galaxy Granite Slabs & Tiles Exporter"
+        : `${granite.name} Slabs & Tiles: Exporter from India`,
     description: granite.shortDescription,
-    alternates: { canonical: `${SITE_URL}/products/${granite.slug}` },
+    alternates: { canonical: `/products/${granite.slug}` },
     openGraph: {
       title: `${granite.name} - Premium Indian Natural Granite`,
       description: granite.shortDescription,
@@ -360,8 +363,9 @@ export default async function ProductDetailPage({ params }: Props) {
           <h2 className="text-2xl font-bold font-playfair text-white mb-8">
             Exporting {granite.name} to Your Market
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {[
+              { title: "Any Order Size", text: "No minimum order. We supply everything from a few slabs or bundles to full container loads." },
               { title: "Loading Ports", text: "Container dispatch from Chennai, Krishnapatnam and Vizag ports in India." },
               { title: "Export Documents", text: "Commercial invoice, packing list, bill of lading and certificate of origin with every shipment." },
               { title: "Seaworthy Packing", text: "ISPM-15 fumigated wooden bundles and crates, strapped and wrapped for ocean transit." },
