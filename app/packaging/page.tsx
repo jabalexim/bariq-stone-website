@@ -3,7 +3,8 @@ import Link from "next/link"
 import { Package, Shield, Truck, Ship, CheckCircle, Globe, ArrowRight, ShieldCheck, Anchor } from "lucide-react"
 
 export const metadata = {
-  title: "Export Packaging & Logistics Coordination | Bariq Stone",
+  title: "Granite Export Packaging & Container Logistics",
+  alternates: { canonical: "/packaging" },
   description:
     "ISPM-15 certified heat-treated seaworthy wooden packaging, container stuffing, and maritime shipping coordination for international granite slab orders.",
 }

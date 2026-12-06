@@ -12,7 +12,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 export const metadata: Metadata = {
   metadataBase: new URL("https://bariqstone.com"),
   title: {
-    default: "Bariq Stone | Premium Granite Manufacturer, Supplier & Exporter",
+    default: "Black Galaxy Granite Manufacturer & Exporter | Bariq Stone",
     template: "%s | Bariq Stone",
   },
   description:
@@ -70,9 +70,6 @@ export const metadata: Metadata = {
     description:
       "Granite Solutions for Global Markets. Supplying premium Indian granite varieties with export-ready packaging worldwide.",
     images: ["/images/granite-warehouse-hero.jpg"],
-  },
-  alternates: {
-    canonical: "https://bariqstone.com",
   },
 }
 

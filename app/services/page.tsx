@@ -3,7 +3,8 @@ import Link from "next/link"
 import { ArrowRight, Sparkles, Ruler, Truck, Factory, CheckCircle, ShieldCheck, Layers, Gauge } from "lucide-react"
 
 export const metadata = {
-  title: "Manufacturing & Quality Control | Bariq Stone",
+  title: "Granite Manufacturing & Quality Control",
+  alternates: { canonical: "/services" },
   description:
     "Explore Bariq Stone's industrial granite manufacturing operations: diamond wire block shaping, gang saw slab slicing, multi-head line polishing, and strict dimensional quality control for international exports.",
 }
@@ -21,7 +22,7 @@ export default function ServicesPage() {
         "Ultrasonic density & structural soundness check prior to sawing",
         "Rough block supply available for domestic and international mills",
       ],
-      image: "/images/Raw-Blocks.png",
+      image: "/images/Raw-Blocks.jpg",
       alt: "Granite Raw Blocks Dressed with Diamond Wire Technology",
     },
     {

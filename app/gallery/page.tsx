@@ -28,7 +28,7 @@ export default function GalleryPage() {
     },
     {
       id: 2,
-      src: "/images/Black-galaxy-1.png",
+      src: "/images/Black-galaxy-1.jpg",
       alt: "Polished Black Galaxy Granite Jumbo Slab",
       category: "granite-varieties",
       title: "Black Galaxy Polished Jumbo Slab",
@@ -92,7 +92,7 @@ export default function GalleryPage() {
     },
     {
       id: 10,
-      src: "/images/Quarry.png",
+      src: "/images/Quarry.jpg",
       alt: "Granite Quarry Block Extraction",
       category: "quarry-blocks",
       title: "Chimakurthy Quarry Extraction",
@@ -108,7 +108,7 @@ export default function GalleryPage() {
     },
     {
       id: 12,
-      src: "/images/Raw-Blocks.png",
+      src: "/images/Raw-Blocks.jpg",
       alt: "Diamond Wire Dressed Raw Granite Blocks",
       category: "quarry-blocks",
       title: "Wire-Dressed Rectangular Blocks",

@@ -3,7 +3,8 @@ import Link from "next/link"
 import { CheckCircle, Award, Globe, ArrowRight, Factory, ShieldCheck, Layers, Package } from "lucide-react"
 
 export const metadata = {
-  title: "About Us | Bariq Stone - Natural Granite Manufacturer & Exporter",
+  title: "About Us: Granite Factories in Chimakurthy, India",
+  alternates: { canonical: "/about" },
   description:
     "Learn about Bariq Stone - a premier natural stone manufacturer and exporter based in Chimakurthy, Andhra Pradesh. Committed to consistent quality, multiple granite varieties, and international export standards.",
 }
@@ -19,7 +20,7 @@ export default function AboutPage() {
         "Continuous supply of rough granite blocks for domestic buyers and international sawmills",
         "Direct procurement minimizing intermediate handling and overheads",
       ],
-      img: "/images/Quarry.png",
+      img: "/images/Quarry.jpg",
     },
     {
       title: "Sawing & Dimensional Calibration",

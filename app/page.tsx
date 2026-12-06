@@ -18,9 +18,10 @@ import {
 import { GRANITE_VARIETIES } from "@/lib/granite-data"
 
 export const metadata = {
-  title: "Bariq Stone | Premium Granite Manufacturing, Supply & Export",
+  title: { absolute: "Black Galaxy Granite Manufacturer & Exporter | Bariq Stone" },
   description:
-    "Granite Solutions for Global Markets. Premier manufacturer, supplier, and exporter of Black Galaxy, Absolute Black, Steel Grey, Viscon White, and Tan Brown granite slabs and blocks.",
+    "Bariq Stone manufactures and exports Black Galaxy granite from its own factories in Chimakurthy, Andhra Pradesh, plus Absolute Black, Steel Grey, Viscon White and Tan Brown slabs, tiles and blocks. No minimum order.",
+  alternates: { canonical: "/" },
 }
 
 export default function HomePage() {
@@ -90,7 +91,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-base sm:text-xl text-[#e0d8cc] mb-10 max-w-3xl mx-auto leading-relaxed font-light">
-            From carefully selected granite varieties to quality-controlled processing and export-ready shipments, Bariq Stone supports international buyers with dependable granite sourcing and supply.
+            Black Galaxy granite direct from our own factories in Chimakurthy, India, plus a full range of Indian granites. Quality-controlled processing and export-ready shipments for wholesale buyers worldwide.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -185,7 +186,7 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="img-zoom-container rounded-sm border border-[#C8A96E]/20 overflow-hidden shadow-2xl h-64 sm:h-80 relative">
                   <Image
-                    src="/images/Quarry.png"
+                    src="/images/Quarry.jpg"
                     alt="Natural Granite Quarry Block Extraction"
                     fill
                     className="object-cover"
@@ -428,7 +429,7 @@ export default function HomePage() {
                 step: "02",
                 title: "Block Squaring & Sizing",
                 description: "Dressing raw blocks with high-tensile diamond rope wire cutters to exact rectangular geometry prior to sawing.",
-                img: "/images/Raw-Blocks.png",
+                img: "/images/Raw-Blocks.jpg",
               },
               {
                 step: "03",
@@ -565,7 +566,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { src: "/images/granite-warehouse-hero.jpg", alt: "Slab Showroom Warehouse", tall: true },
-              { src: "/images/Black-galaxy-1.png", alt: "Black Galaxy Polished Slab", tall: false },
+              { src: "/images/Black-galaxy-1.jpg", alt: "Black Galaxy Polished Slab", tall: false },
               { src: "/images/factory-2.jpeg", alt: "Multi-Cutter Slab Processing", tall: false },
               { src: "/images/granite-steel-grey.jpg", alt: "Steel Grey Granite Sample", tall: true },
               { src: "/images/dxn-factory-1.jpeg", alt: "Factory Slicing Line", tall: false },

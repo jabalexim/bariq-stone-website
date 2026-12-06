@@ -44,7 +44,7 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
     category: "black",
     categoryLabel: "Black Granites",
     origin: "Chimakurthy, Andhra Pradesh, India",
-    image: "/images/Black-galaxy-1.png",
+    image: "/images/Black-galaxy-1.jpg",
     shortDescription:
       "World-famous black granite adorned with reflective golden and bronze bronzite speckles, reminiscent of a starry night sky.",
     longDescription:
@@ -90,7 +90,7 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
     exportPackaging:
       "Heavy-duty ISPM-15 heat-treated seaworthy wooden bundles with waterproof polyethylene wrapping, corner protectors, and heavy steel strapping for containerized maritime shipping.",
     gallery: [
-      { src: "/images/Black-galaxy-2.png", alt: "Polished Black Galaxy granite slab with golden speckles" },
+      { src: "/images/Black-galaxy-2.jpg", alt: "Polished Black Galaxy granite slab with golden speckles" },
       { src: "/images/Black-galaxy-slab-photo-1.jpg", alt: "Black Galaxy granite gang saw slab at the Bariq Stone factory" },
       { src: "/images/Black-galaxy-granite-block.jpg", alt: "Raw Black Galaxy granite block from Chimakurthy quarry" },
       { src: "/images/black-galaxy-granite-3.jpeg", alt: "Close-up of Black Galaxy granite surface texture" },
@@ -99,6 +99,7 @@ export const GRANITE_VARIETIES: GraniteVariety[] = [
       "Own factories in Chimakurthy, the only source of genuine Black Galaxy",
       "Slabs, cutter slabs and cut-to-size tiles in 15mm, 18mm, 20mm and 30mm",
       "Fine, medium and large spot patterns, selected to match your order",
+      "No minimum order, from a few slabs to full container loads",
       "ISPM-15 seaworthy packing and dispatch from Chennai, Krishnapatnam and Vizag ports",
     ],
     faqs: [

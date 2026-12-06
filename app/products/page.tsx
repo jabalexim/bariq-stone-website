@@ -4,7 +4,8 @@ import { ArrowRight, CheckCircle, Ruler, Sparkles, ShieldCheck, Package, Layers 
 import { GRANITE_VARIETIES } from "@/lib/granite-data"
 
 export const metadata = {
-  title: "Granite Collection & Specifications | Bariq Stone",
+  title: "Indian Granite Slabs, Tiles & Blocks Collection",
+  alternates: { canonical: "/products" },
   description:
     "Explore our complete range of premium natural Indian granite varieties: Black Galaxy, Absolute Black, Steel Grey, Viscon White, Tan Brown, Black Pearl, and Cosmic Black. Available in jumbo gang saw slabs, vertical cutter slabs, and tailored project sizes.",
 }
