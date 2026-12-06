@@ -3,7 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowLeft, ArrowRight, CheckCircle, Sparkles, Layers, ShieldCheck, Package, Phone, Mail } from "lucide-react"
-import { GRANITE_VARIETIES, GraniteVariety } from "@/lib/granite-data"
+import { GRANITE_VARIETIES } from "@/lib/granite-data"
+import { SITE_URL, EXPORT_EMAIL, whatsappLink } from "@/lib/contact"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${granite.name} Slabs & Blocks | Bariq Stone Exporter`,
     description: granite.shortDescription,
+    alternates: { canonical: `${SITE_URL}/products/${granite.slug}` },
     openGraph: {
       title: `${granite.name} - Premium Indian Natural Granite`,
       description: granite.shortDescription,
@@ -52,9 +54,56 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   const otherVarieties = GRANITE_VARIETIES.filter((v) => v.slug !== granite.slug).slice(0, 3)
+  const pageUrl = `${SITE_URL}/products/${granite.slug}`
+  const quoteWhatsApp = whatsappLink(
+    `Hello Bariq Stone, I would like an export quote for ${granite.name}. Format / size / thickness / finish / quantity / destination port: `
+  )
+
+  const structuredData: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: granite.name,
+      description: granite.shortDescription,
+      image: [granite.image, ...(granite.gallery ?? []).map((g) => g.src)].map((src) => `${SITE_URL}${src}`),
+      category: `Natural Stone > Granite > ${granite.categoryLabel}`,
+      material: "Granite",
+      countryOfOrigin: "IN",
+      url: pageUrl,
+      brand: { "@type": "Brand", name: "Bariq Stone" },
+      manufacturer: { "@type": "Organization", name: "Bariq Stone", url: SITE_URL },
+      additionalProperty: [
+        { "@type": "PropertyValue", name: "Quarry origin", value: granite.origin },
+        { "@type": "PropertyValue", name: "Finishes", value: granite.finishes.join(", ") },
+        { "@type": "PropertyValue", name: "Density", value: granite.specifications.density },
+        { "@type": "PropertyValue", name: "Water absorption", value: granite.specifications.waterAbsorption },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Granite Collection", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 3, name: granite.name, item: pageUrl },
+      ],
+    },
+  ]
+  if (granite.faqs?.length) {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: granite.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    })
+  }
 
   return (
     <div className="min-h-screen bg-[#0e1110]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       {/* ─── Breadcrumb & Navigation Header ─── */}
       <section className="py-6 bg-[#090c0a] border-b border-[#C8A96E]/15 text-xs text-[#a09a8e]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -111,6 +160,16 @@ export default async function ProductDetailPage({ params }: Props) {
                   <span className="text-[#C8A96E] font-medium text-sm">Commercial & Premium Grade</span>
                 </div>
               </div>
+
+              {granite.gallery && granite.gallery.length > 0 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {granite.gallery.map((g) => (
+                    <div key={g.src} className="relative aspect-square overflow-hidden rounded-xs border border-[#C8A96E]/20 bg-black">
+                      <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 1024px) 25vw, 12vw" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right: Technical Information & Overview */}
@@ -127,6 +186,17 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="text-[#c8c2b6] text-base leading-relaxed mb-6 font-light">
                 {granite.longDescription}
               </p>
+
+              {granite.highlights && granite.highlights.length > 0 && (
+                <ul className="mb-6 space-y-2">
+                  {granite.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2 text-sm text-[#d0cac0]">
+                      <CheckCircle size={15} className="text-[#C8A96E] flex-shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {/* Mineral Pattern */}
               <div className="p-4 bg-black/40 border-l-3 border-[#C8A96E] rounded-r-sm mb-6">
@@ -198,7 +268,16 @@ export default async function ProductDetailPage({ params }: Props) {
                   <ArrowRight size={15} />
                 </Link>
                 <a
-                  href="mailto:info@bariqstone.com"
+                  href={quoteWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-gold text-xs px-6 py-4 uppercase tracking-wider font-semibold inline-flex items-center gap-2 justify-center"
+                >
+                  <Phone size={15} />
+                  <span>Quote on WhatsApp</span>
+                </a>
+                <a
+                  href={`mailto:${EXPORT_EMAIL}?subject=${encodeURIComponent(`Export enquiry: ${granite.name}`)}`}
                   className="btn-outline-gold text-xs px-6 py-4 uppercase tracking-wider font-semibold inline-flex items-center gap-2 justify-center"
                 >
                   <Mail size={15} />
@@ -274,6 +353,65 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* ─── Export Supply Details ─── */}
+      <section className="py-20 bg-[#0e1110]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold font-playfair text-white mb-8">
+            Exporting {granite.name} to Your Market
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { title: "Loading Ports", text: "Container dispatch from Chennai, Krishnapatnam and Vizag ports in India." },
+              { title: "Export Documents", text: "Commercial invoice, packing list, bill of lading and certificate of origin with every shipment." },
+              { title: "Seaworthy Packing", text: "ISPM-15 fumigated wooden bundles and crates, strapped and wrapped for ocean transit." },
+              { title: "Material Approval", text: "Photos and videos of the actual slabs or blocks are shared for your approval before loading." },
+            ].map((item) => (
+              <div key={item.title} className="p-5 bg-black/40 border border-[#C8A96E]/20 rounded-sm">
+                <div className="text-xs uppercase font-semibold text-[#C8A96E] tracking-wider mb-2">{item.title}</div>
+                <p className="text-xs text-[#a49e92] leading-relaxed">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <Link
+              href={`/contact?variety=${encodeURIComponent(granite.name)}`}
+              className="btn-gold text-xs px-8 py-4 uppercase tracking-wider font-semibold inline-flex items-center gap-2 justify-center"
+            >
+              <span>Get an Export Quote</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/packaging"
+              className="btn-outline-gold text-xs px-6 py-4 uppercase tracking-wider font-semibold inline-flex items-center gap-2 justify-center"
+            >
+              <Package size={15} />
+              <span>Packaging & Logistics</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {granite.faqs && granite.faqs.length > 0 && (
+        <section className="py-20 bg-[#121614] border-y border-[#C8A96E]/15">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <h2 className="text-2xl font-bold font-playfair text-white mb-8">
+              {granite.name}: Frequently Asked Questions
+            </h2>
+            <div className="space-y-3">
+              {granite.faqs.map((f) => (
+                <details key={f.question} className="group p-5 bg-black/40 border border-[#C8A96E]/20 rounded-sm">
+                  <summary className="cursor-pointer list-none text-sm font-semibold text-white flex justify-between items-center gap-4">
+                    <h3>{f.question}</h3>
+                    <span className="text-[#C8A96E] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-[#a49e92] leading-relaxed">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ─── Cross-link Other Varieties ─── */}
       <section className="py-20 bg-[#0e1110]">

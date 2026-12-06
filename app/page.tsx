@@ -422,7 +422,7 @@ export default function HomePage() {
                 step: "01",
                 title: "Block Sourcing & Selection",
                 description: "Carefully inspecting raw granite blocks at the quarry for color consistency, grain density, and absence of micro-fissures.",
-                img: "/images/Quarry Sourcing.jpg",
+                img: "/images/quarry-sourcing.jpg",
               },
               {
                 step: "02",
@@ -652,7 +652,7 @@ export default function HomePage() {
       <section className="relative py-24 overflow-hidden border-t border-[#C8A96E]/20">
         <div className="absolute inset-0 bg-gradient-to-r from-[#17211b] via-[#0d120f] to-[#17211b]" />
         <div className="absolute inset-0 opacity-15">
-          <Image src="/images/granite-warehouse-hero.jpg" alt="" fill className="object-cover" />
+          <Image src="/images/granite-warehouse-hero.jpg" alt="Bariq Stone granite slab warehouse ready for export" fill className="object-cover" />
         </div>
 
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">

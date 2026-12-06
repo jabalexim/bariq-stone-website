@@ -45,7 +45,7 @@ export default function ServicesPage() {
         "State-of-the-art continuous line polishers utilize progressive diamond abrasive heads to deliver mirror gloss surfaces that accentuate the deep optical depth and natural crystals of Indian granites.",
       features: [
         "Automated abrasive pressure control for uniform planar reflectivity",
-        "Specialized heads for Honed, Leather / Lapato, and Brushed finishes",
+        "Specialized heads for Honed, Leather (Lapatura), and Brushed finishes",
         "Thermal flaming setup for outdoor anti-slip flamed granite pavers",
         "Surface sealant application available upon buyer export specification",
       ],
