@@ -205,14 +205,15 @@ export default function GalleryPage() {
       </section>
 
       {/* ─── Category Filter Tabs ─── */}
-      <section className="py-8 bg-[#121614] border-b border-[#C8A96E]/15 sticky top-16 z-30 backdrop-blur-md">
+      {/* top-* values match the sticky header height (scrolled state) at each breakpoint */}
+      <section className="py-3 sm:py-5 lg:py-6 bg-[#121614]/95 border-b border-[#C8A96E]/15 sticky top-[69px] sm:top-[77px] md:top-[85px] lg:top-[122px] xl:top-[114px] 2xl:top-[122px] z-30 backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-3">
+          <div className="flex items-center justify-start sm:justify-center flex-nowrap sm:flex-wrap gap-2 sm:gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xs text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+                className={`flex-shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-xs text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
                   selectedCategory === category.id
                     ? "bg-[#C8A96E] text-black shadow-[0_2px_12px_rgba(200,169,110,0.3)]"
                     : "text-[#c0bab0] bg-black/40 border border-[#C8A96E]/20 hover:border-[#C8A96E]/50 hover:text-white"
@@ -231,9 +232,18 @@ export default function GalleryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredImages.map((image) => (
               <div
+                role="button"
+                tabIndex={0}
                 key={image.id}
                 onClick={() => setSelectedImage(image)}
-                className="card-premium group relative overflow-hidden border border-[#C8A96E]/20 hover:border-[#C8A96E]/60 rounded-xs cursor-pointer bg-[#121614] transition-all duration-300"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    setSelectedImage(image)
+                  }
+                }}
+                aria-label={`View larger: ${image.title}`}
+                className="card-premium group relative block w-full text-left overflow-hidden border border-[#C8A96E]/20 hover:border-[#C8A96E]/60 rounded-xs cursor-pointer bg-[#121614] transition-all duration-300"
               >
                 <div className="relative h-64 w-full bg-black">
                   <Image
@@ -274,22 +284,22 @@ export default function GalleryPage() {
       {/* ─── Lightbox Modal ─── */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-w-5xl w-full max-h-[90vh] bg-[#121614] border border-[#C8A96E]/40 rounded-sm overflow-hidden p-2"
+            className="relative max-w-5xl w-full max-h-[92dvh] bg-[#121614] border border-[#C8A96E]/40 rounded-sm overflow-y-auto p-2"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/80 text-white hover:text-[#C8A96E] border border-[#C8A96E]/30 transition-colors"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 p-2.5 rounded-full bg-black/80 text-white hover:text-[#C8A96E] border border-[#C8A96E]/30 transition-colors"
               aria-label="Close modal"
             >
               <X size={20} />
             </button>
 
-            <div className="relative h-[65vh] sm:h-[75vh] w-full bg-black">
+            <div className="relative h-[55dvh] sm:h-[65dvh] lg:h-[70dvh] w-full bg-black">
               <Image
                 src={selectedImage.src}
                 alt={selectedImage.alt}

@@ -148,6 +148,9 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
+/* Buttons live in the components layer so Tailwind utilities on each button
+   (text-xs, px-6, py-3, ...) can override these defaults. */
+@layer components {
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -201,6 +204,7 @@ html { scroll-behavior: smooth; }
   color: var(--charcoal-black);
   transform: translateY(-2px);
   box-shadow: 0 8px 30px rgb(200 169 110 / 0.3);
+}
 }
 
 .card-premium {

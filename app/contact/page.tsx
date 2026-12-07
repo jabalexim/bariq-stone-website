@@ -731,13 +731,13 @@ export default function ContactPage() {
               </h3>
               <a
                 href="tel:+919381958057"
-                className="text-white hover:text-[#C8A96E] transition-colors text-sm font-medium block"
+                className="text-white hover:text-[#C8A96E] transition-colors text-sm font-medium block py-1"
               >
                 +91 93819 58057
               </a>
               <a
                 href="tel:+919344792957"
-                className="text-[#a8a296] hover:text-[#C8A96E] transition-colors text-xs block mt-0.5"
+                className="text-[#a8a296] hover:text-[#C8A96E] transition-colors text-xs block py-1"
               >
                 +91 93447 92957
               </a>
