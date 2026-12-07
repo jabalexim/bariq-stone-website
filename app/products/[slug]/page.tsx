@@ -109,8 +109,8 @@ export default async function ProductDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       {/* ─── Breadcrumb & Navigation Header ─── */}
       <section className="py-6 bg-[#090c0a] border-b border-[#C8A96E]/15 text-xs text-[#a09a8e]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
             <Link href="/" className="hover:text-[#C8A96E] transition-colors">
               Home
             </Link>
@@ -120,11 +120,11 @@ export default async function ProductDetailPage({ params }: Props) {
             </Link>
             <span>/</span>
             <span className="text-[#C8A96E] font-medium">{granite.name}</span>
-          </div>
+          </nav>
 
           <Link
             href="/products"
-            className="hidden sm:inline-flex items-center gap-1.5 text-[#C8A96E] hover:underline"
+            className="hidden sm:inline-flex flex-shrink-0 items-center gap-1.5 text-[#C8A96E] hover:underline"
           >
             <ArrowLeft size={13} />
             <span>All Granite Varieties</span>
@@ -153,7 +153,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
 
               {/* Origin card */}
-              <div className="p-4 bg-black/40 border border-[#C8A96E]/20 rounded-sm flex items-center justify-between text-xs">
+              <div className="p-4 bg-black/40 border border-[#C8A96E]/20 rounded-sm flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-xs">
                 <div>
                   <span className="text-[#7c766c] uppercase block">Quarry Location</span>
                   <span className="text-white font-medium text-sm">{granite.origin}</span>
@@ -213,7 +213,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
               {/* Technical Specifications Table */}
               <div className="mb-8">
-                <div className="flex justify-between items-center mb-2">
+                <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 mb-2">
                   <h3 className="text-xs uppercase font-semibold text-white tracking-wider">
                     Physical & Mechanical Characteristics
                   </h3>
@@ -262,7 +262,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
                 <Link
                   href={`/contact?variety=${encodeURIComponent(granite.name)}`}
                   className="btn-gold text-xs px-8 py-4 uppercase tracking-wider font-semibold inline-flex items-center gap-2 justify-center"
@@ -308,7 +308,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="space-y-4">
                 {granite.sizes.map((s, i) => (
                   <div key={i} className="p-4 bg-black/40 border border-[#C8A96E]/20 rounded-xs">
-                    <div className="flex justify-between items-center mb-1">
+                    <div className="flex flex-wrap justify-between items-center gap-x-4 mb-1">
                       <span className="text-sm font-semibold text-white">{s.type}</span>
                       <span className="text-xs text-[#C8A96E] font-medium">{s.thickness}</span>
                     </div>
@@ -405,9 +405,9 @@ export default async function ProductDetailPage({ params }: Props) {
             <div className="space-y-3">
               {granite.faqs.map((f) => (
                 <details key={f.question} className="group p-5 bg-black/40 border border-[#C8A96E]/20 rounded-sm">
-                  <summary className="cursor-pointer list-none text-sm font-semibold text-white flex justify-between items-center gap-4">
+                  <summary className="cursor-pointer list-none text-sm font-semibold text-white flex justify-between items-start gap-4">
                     <h3>{f.question}</h3>
-                    <span className="text-[#C8A96E] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
+                    <span className="text-[#C8A96E] transition-transform group-open:rotate-45 text-lg leading-none flex-shrink-0">+</span>
                   </summary>
                   <p className="mt-3 text-sm text-[#a49e92] leading-relaxed">{f.answer}</p>
                 </details>
@@ -420,7 +420,7 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* ─── Cross-link Other Varieties ─── */}
       <section className="py-20 bg-[#0e1110]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-10">
+          <div className="flex flex-wrap justify-between items-center gap-4 mb-10">
             <h2 className="text-2xl font-bold font-playfair text-white">
               Explore Other Granite Varieties
             </h2>
@@ -430,7 +430,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherVarieties.map((v) => (
               <Link
                 key={v.id}
@@ -438,7 +438,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 className="card-premium group border border-[#C8A96E]/20 hover:border-[#C8A96E]/50 overflow-hidden bg-[#121614] rounded-sm transition-all"
               >
                 <div className="relative h-48 w-full bg-black">
-                  <Image src={v.image} alt={v.name} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <Image src={v.image} alt={v.name} fill className="object-cover group-hover:scale-105 transition-transform duration-300" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                 </div>
                 <div className="p-5">
                   <span className="text-[11px] text-[#C8A96E] uppercase tracking-wider block mb-1">{v.categoryLabel}</span>

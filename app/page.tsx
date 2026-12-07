@@ -78,9 +78,9 @@ export default function HomePage() {
 
         <div className="relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto py-20">
           {/* Eyebrow label */}
-          <div className="inline-flex items-center gap-3 mb-6 bg-black/50 border border-[#C8A96E]/30 rounded-full px-5 py-1.5 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-[#C8A96E] animate-pulse" />
-            <span className="text-[#C8A96E] text-xs font-semibold tracking-[0.25em] uppercase">
+          <div className="inline-flex items-center gap-2 sm:gap-3 mb-6 bg-black/50 border border-[#C8A96E]/30 rounded-full px-4 sm:px-5 py-1.5 backdrop-blur-sm">
+            <span className="w-2 h-2 flex-shrink-0 rounded-full bg-[#C8A96E] animate-pulse" />
+            <span className="text-[#C8A96E] text-[10px] sm:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.25em] uppercase">
               Premium Granite Manufacturing, Supply & Export
             </span>
           </div>

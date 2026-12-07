@@ -68,7 +68,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Columns */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Brand & Identity */}
           <div className="lg:col-span-4">
@@ -105,12 +105,12 @@ export default function Footer() {
               <span className="w-2 h-2 rounded-full bg-[#C8A96E]" />
               <span>Granite Varieties</span>
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 sm:space-y-2.5 text-sm">
               {graniteVarieties.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-[#a8a49c] hover:text-[#C8A96E] hover:translate-x-1 transition-all duration-200 inline-block"
+                    className="text-[#a8a49c] hover:text-[#C8A96E] hover:translate-x-1 transition-all duration-200 inline-block py-1.5 sm:py-0"
                   >
                     {item.name}
                   </Link>
@@ -154,7 +154,7 @@ export default function Footer() {
                 <Mail size={17} className="text-[#C8A96E] flex-shrink-0" />
                 <a
                   href="mailto:info@bariqstone.com"
-                  className="text-white hover:text-[#C8A96E] transition-colors text-xs font-medium"
+                  className="text-white hover:text-[#C8A96E] transition-colors text-xs font-medium py-1.5 sm:py-0 break-all"
                 >
                   info@bariqstone.com
                 </a>
@@ -162,16 +162,16 @@ export default function Footer() {
 
               <div className="flex items-start gap-3">
                 <Phone size={17} className="text-[#C8A96E] flex-shrink-0 mt-0.5" />
-                <div className="text-xs space-y-1">
+                <div className="text-xs space-y-2 sm:space-y-1">
                   <a
                     href="tel:+919381958057"
-                    className="text-white hover:text-[#C8A96E] transition-colors block"
+                    className="text-white hover:text-[#C8A96E] transition-colors block py-1.5 sm:py-0"
                   >
                     +91 93819 58057 (Sales & Exports)
                   </a>
                   <a
                     href="tel:+919344792957"
-                    className="text-[#b0aba0] hover:text-[#C8A96E] transition-colors block"
+                    className="text-[#b0aba0] hover:text-[#C8A96E] transition-colors block py-1.5 sm:py-0"
                   >
                     +91 93447 92957 (Operations)
                   </a>
@@ -187,21 +187,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-[#C8A96E]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#807a70]">
-          <div>
+        <div className="mt-14 pt-8 border-t border-[#C8A96E]/15 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-[#807a70]">
+          <div className="text-center lg:text-left">
             © {new Date().getFullYear()} Bariq Stone. All rights reserved. Premium Granite Manufacturer, Supplier & Exporter.
           </div>
-          <div className="flex items-center gap-6">
-            <Link href="/about" className="hover:text-[#C8A96E] transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/about" className="hover:text-[#C8A96E] transition-colors py-1.5 sm:py-0">
               Company Overview
             </Link>
-            <Link href="/products" className="hover:text-[#C8A96E] transition-colors">
+            <Link href="/products" className="hover:text-[#C8A96E] transition-colors py-1.5 sm:py-0">
               Product Catalogue
             </Link>
-            <Link href="/packaging" className="hover:text-[#C8A96E] transition-colors">
+            <Link href="/packaging" className="hover:text-[#C8A96E] transition-colors py-1.5 sm:py-0">
               Export Packaging
             </Link>
-            <Link href="/contact" className="hover:text-[#C8A96E] transition-colors">
+            <Link href="/contact" className="hover:text-[#C8A96E] transition-colors py-1.5 sm:py-0">
               Inquire Now
             </Link>
           </div>

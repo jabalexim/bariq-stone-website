@@ -73,10 +73,10 @@ export default function Header() {
             {/* Logo */}
             <Link
               href="/"
-              className="flex items-center flex-shrink-0 group py-1"
+              className="flex items-center min-w-0 group py-1"
               aria-label="Bariq Stone Homepage"
             >
-              <div className="relative h-11 sm:h-12 md:h-14 xl:h-12 2xl:h-14 w-36 sm:w-44 md:w-52 xl:w-44 2xl:w-56 flex items-center">
+              <div className="relative h-10 sm:h-12 md:h-14 xl:h-12 2xl:h-14 w-32 min-[400px]:w-36 sm:w-44 md:w-52 xl:w-44 2xl:w-56 max-w-full flex items-center">
                 <Image
                   src="/images/bariq-logo-trimmed.png"
                   alt="Bariq Stone - Premium Granite Manufacturer & Exporter"
@@ -103,12 +103,13 @@ export default function Header() {
             </div>
 
             {/* Action CTA + Tablet/Mobile menu toggle */}
-            <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 ml-2 xl:ml-4">
+            <div className="flex items-center gap-2 min-[400px]:gap-3 sm:gap-4 flex-shrink-0 ml-1 sm:ml-2 xl:ml-4">
               <Link
                 href="/contact?type=quote"
-                className="btn-gold text-[11px] xl:text-xs 2xl:text-xs px-3.5 sm:px-5 xl:px-4 2xl:px-6 py-2 sm:py-2.5 xl:py-2.5 2xl:py-3 inline-flex items-center gap-2 tracking-wider uppercase shadow-[0_2px_12px_rgba(200,169,110,0.2)] whitespace-nowrap"
+                className="btn-gold text-[11px] xl:text-xs 2xl:text-xs px-3 sm:px-5 xl:px-4 2xl:px-6 py-2.5 xl:py-2.5 2xl:py-3 inline-flex items-center gap-2 tracking-wider uppercase shadow-[0_2px_12px_rgba(200,169,110,0.2)] whitespace-nowrap"
               >
-                <span>Request a Quote</span>
+                <span className="min-[400px]:hidden">Get Quote</span>
+                <span className="hidden min-[400px]:inline">Request a Quote</span>
                 <ArrowRight size={14} className="hidden sm:inline" />
               </Link>
 
@@ -117,6 +118,7 @@ export default function Header() {
                 className="xl:hidden text-[#d0d0d0] hover:text-[#C8A96E] transition-colors p-2 rounded-sm border border-[#C8A96E]/20 hover:border-[#C8A96E]/50 focus:outline-none focus:ring-1 focus:ring-[#C8A96E]"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="Toggle navigation menu"
+                aria-expanded={isMenuOpen}
               >
                 {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -125,7 +127,7 @@ export default function Header() {
 
           {/* Mobile drawer (below 1280px) */}
           {isMenuOpen && (
-            <div className="xl:hidden mt-3 pt-3 pb-6 border-t border-[#C8A96E]/15 bg-[#0b0d0c] rounded-b-md animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="xl:hidden mt-3 pt-3 pb-6 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-[#C8A96E]/15 bg-[#0b0d0c] rounded-b-md animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="space-y-1">
                 {navigation.map((item) => (
                   <Link

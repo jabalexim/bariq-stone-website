@@ -205,7 +205,7 @@ export default function PackagingPage() {
               <div key={index} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div className={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C8A96E] uppercase tracking-widest mb-2">
-                    <span>Phase 0{process.step}</span>
+                    <span>Phase {process.step}</span>
                     <span className="h-px w-8 bg-[#C8A96E]/40" />
                   </div>
                   <h3 className="text-2xl font-bold font-playfair text-white mb-4">

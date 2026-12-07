@@ -164,7 +164,7 @@ export default function ProductsPage() {
 
                     {/* Technical Specifications Grid */}
                     <div className="mb-6">
-                      <div className="flex justify-between items-center mb-2">
+                      <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 mb-2">
                         <span className="text-xs uppercase font-semibold text-white tracking-wider">
                           Physical & Mechanical Properties
                         </span>
