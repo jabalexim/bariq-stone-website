@@ -23,6 +23,7 @@ import {
   isValidEmail,
   isValidPhone,
 } from "@/lib/web3forms"
+import { trackEvent } from "@/lib/analytics"
 
 function ContactFormInner() {
   const searchParams = useSearchParams()
@@ -129,6 +130,12 @@ function ContactFormInner() {
       const result = await submitWeb3Forms(payload)
 
       if (result.success) {
+        if (!quoteData.botcheck) {
+          trackEvent("generate_lead", {
+            form_type: "quote",
+            product_format: quoteData.productType,
+          })
+        }
         setStatus({
           type: "success",
           message:
@@ -215,6 +222,9 @@ function ContactFormInner() {
       const result = await submitWeb3Forms(payload)
 
       if (result.success) {
+        if (!contactData.botcheck) {
+          trackEvent("generate_lead", { form_type: "contact" })
+        }
         setStatus({
           type: "success",
           message:

@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/contact"
 import { GRANITE_VARIETIES } from "@/lib/granite-data"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://bariqstone.com"
+  const baseUrl = SITE_URL
 
   const routes = [
     "",
