@@ -5,6 +5,8 @@ import "./globals.css"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import WhatsAppButton from "@/components/whatsapp-button"
+import AnalyticsEvents from "@/components/analytics-events"
+import { SITE_URL } from "@/lib/contact"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" })
@@ -12,7 +14,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 const GTM_ID = "GTM-THD7K6HX"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bariqstone.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Black Galaxy Granite Manufacturer & Exporter | Bariq Stone",
     template: "%s | Bariq Stone",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://bariqstone.com",
+    url: SITE_URL,
     title: "Bariq Stone | Premium Granite Manufacturing, Supply & Export",
     description:
       "From carefully selected granite varieties to quality-controlled processing and export-ready shipments, Bariq Stone supports international buyers with dependable granite sourcing and supply.",
@@ -84,8 +86,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Bariq Stone",
-    url: "https://bariqstone.com",
-    logo: "https://bariqstone.com/images/bariq-logo-trimmed.png",
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/bariq-logo-trimmed.png`,
     description:
       "Premier manufacturer, supplier, and exporter of high-grade natural granite slabs and blocks from India.",
     address: {
@@ -134,6 +136,7 @@ gtag('js', new Date());`,
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
+        <AnalyticsEvents />
       </body>
     </html>
   )

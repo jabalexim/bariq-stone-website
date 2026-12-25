@@ -1,5 +1,5 @@
 /** Central contact details for the Bariq Stone export desk. */
-export const SITE_URL = "https://bariqstone.com"
+export const SITE_URL = "https://www.bariqstone.com"
 export const EXPORT_EMAIL = "info@bariqstone.com"
 
 /** WhatsApp number in international format without "+" or spaces (Sales & Exports line). */
